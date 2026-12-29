@@ -39,19 +39,62 @@ the colors have to match exactly.
 Every finished program is in the [tutorial](tutorial) folder, so you can always
 compare.
 
-**[The colors](#the-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Blinking](#5-something-that-moves) · [Mistakes](#when-something-is-wrong)**
+**[Start a program](#start-a-program) · [The colors](#the-colors) · [Your own colors](#reskin-it-with-your-own-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Blinking](#5-something-that-moves) · [Mistakes](#when-something-is-wrong)**
+
+## Start a program
+
+A program is just a PNG. There are two ways to start one:
+
+| | |
+|---|---|
+| **The easy way: New in the app** | PixelBit creates the image with the whole first column filled in. You can draw right away |
+| **By hand: any blank PNG** | Start with an empty white image in your editor and draw the first column yourself |
+
+Both give exactly the same program. What matters is the **first column on the left**:
+
+![The first column holds seven colors and the size of the screen](images/column1.png)
+
+- **The top seven pixels are your palette.** Pick a color from there with the color
+  picker (eyedropper) and draw with it. No need to type any numbers.
+- **They also decide what each color means**, so you can
+  [reskin the whole program](#reskin-it-with-your-own-colors).
+- **The pixel in the bottom left corner is the size of the output screen.** Its red
+  is the **height**, its green is the **width** and its blue is 0. So `(16, 32, 0)`
+  is a screen 16 high and 32 wide. Each can be from 1 to 254.
+
+If the image is higher than 8 pixels, leave the rest of the first column empty.
 
 ## The colors
 
-There are only seven. Pick them from the first column of your image instead of
-typing the numbers.
+These are the seven colors a new image starts with:
 
 ![The seven colors and what they mean](images/colors.png)
+
+## Reskin it with your own colors
+
+You do not have to like magenta. These three images are the same program and do
+exactly the same thing:
+
+![The same program in three different color schemes](images/reskin.png)
+
+Change a color in the first column, then replace it everywhere else in the image
+too. The **order** in the column gives a color its meaning: the third pixel is
+always the wire, whatever color it has.
+
+- All seven colors have to be there, and all have to be different.
+- The rest of the image has to use exactly the same colors.
+- Leave the pixels below the output pins and the bottom left pixel as they are. They
+  are numbers, not colors.
+- The output pin and empty colors must not look like a position on the screen.
+  With 0 red they are always safe.
+
+The night version is in the [tutorial](tutorial) folder, open it and try.
 
 ## 1. A switch and a light
 
 Click **New**, set the image to **8 x 6** and the screen to **3 x 3**, and save it.
-PixelBit always writes height x width, and counts rows and columns from 1.
+(Or draw the first column into a blank PNG yourself.) PixelBit always writes height
+x width, and counts rows and columns from 1.
 
 ![The window for a new program](images/app-new.png)
 
@@ -173,7 +216,7 @@ copy with every mistake marked.
 | `PinError` | Input pins belong in column 2, output pins in the last column |
 | `PairError` | Every red pixel needs exactly one blue pixel beside it |
 | `ScreenError` | A light is outside the screen. Check its row and column |
-| `PaletteError` | Column 1 was changed. Copy it from a new image |
+| `PaletteError` | Column 1 is incomplete, or two of its colors are the same. See [Start a program](#start-a-program) |
 
 ## Share a program
 
@@ -185,7 +228,7 @@ open it with PixelBit.
 ## Rules worth knowing
 
 - An image has at least 8 x 4 and at most 4096 x 4096 pixels.
-- The last pixel of column 1 is the size of the screen: `(height, width, 0)`.
+- The bottom left pixel is the size of the screen: `(height, width, 0)`.
 - Wires connect by their edges. Diagonals do nothing.
 - A green **bridge** lets two wires cross without touching.
 - Missing input digits count as 0.
