@@ -129,6 +129,9 @@ So `(2, 2, 255)` is the middle of a 3 x 3 screen, as bright as it gets.
 Save the image, go back to Nandixel, type `1` into **Input** and press **Run**.
 There is no need to open the file again, Nandixel always reads the latest version.
 
+> **Tip:** keep Nandixel open next to your editor. After every save, press **Refresh**
+> or **F5** to see the new image and its mistakes.
+
 ![With input 0 the screen stays dark, with input 1 the light is on](images/step1-run.png)
 
 Wires that are on are shown in orange. You can see that yourself with **Run in dev
@@ -286,6 +289,7 @@ make it faster or slower. The example **wave** is made of the same parts:
 
 | Button | What it does |
 |---|---|
+| **Refresh** (F5) | Shows what you have saved in your editor. In a running program, it starts the new version with the same input |
 | **Run** | Runs the program with your input and speed |
 | **Run in dev mode** | Starts paused and shows which wires are on |
 | **Check** | Lists all errors and warnings |
@@ -322,7 +326,7 @@ Send it as a file, because chats and websites often change the colors of a pictu
 ## Not supported yet
 
 > [!IMPORTANT]
-> Nandixel 0.3.0 cannot do these things:
+> Nandixel cannot do these things yet:
 >
 > - **Screens bigger than 254 x 254.** This is the limit for the height and the
 >   width, in both modes.
