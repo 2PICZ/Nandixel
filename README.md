@@ -49,7 +49,7 @@ the colors have to match exactly.
 Every finished program is in the [tutorial](tutorial) folder, so you can always
 compare.
 
-**[Start a program](#start-a-program) · [The colors](#the-colors) · [Your own colors](#reskin-it-with-your-own-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Colors](#5-a-face-in-color) · [6. Mixing](#6-mixing-colors) · [7. Blinking](#7-something-that-moves) · [Mistakes](#when-something-is-wrong)**
+**[Start a program](#start-a-program) · [The colors](#the-colors) · [Your own colors](#reskin-it-with-your-own-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Colors](#5-a-face-in-color) · [6. Mixing](#6-mixing-colors) · [Many lights](#many-lights-under-one-pin) · [7. Blinking](#7-something-that-moves) · [Mistakes](#when-something-is-wrong) · [Not supported yet](#not-supported-yet)**
 
 ## Start a program
 
@@ -72,6 +72,9 @@ Both give exactly the same program. What matters is the **first column on the le
   is the **height**, its green is the **width** and its blue is 0. So `(16, 32, 0)`
   is a screen 16 high and 32 wide. Each can be from 1 to 254. With a blue of 1,
   lights have [their own colors](#5-a-face-in-color).
+
+> **Bigger screens are not supported yet.** 254 x 254 is the most, see
+> [Not supported yet](#not-supported-yet).
 
 If the image is higher than 8 pixels, leave the rest of the first column empty.
 
@@ -167,7 +170,8 @@ Now everything together. The image is **18 x 9**, the screen is **5 x 5**.
 
 ![A program with a power source, a branch and three output pins](images/step4-draw.png)
 
-One output pin can light up many pixels. List them below it, one per pixel:
+One output pin can light up many pixels. [List them below it](#many-lights-under-one-pin),
+one per pixel:
 
 | Output pin | Pixels below it, from top to bottom |
 |---|---|
@@ -235,6 +239,34 @@ Red and green make **yellow**, red and blue **magenta**, green and blue **cyan**
 and all three together **white**. Red, green and blue are added separately, and
 each stops at 255. A black light adds nothing.
 
+## Many lights under one pin
+
+One output pin can light up as many places as you like. Put them **right below each
+other**, without a gap. The pin turns all of them on and off together. The only
+difference between the two modes is how many pixels one light takes:
+
+![The same three lights in the normal mode and with colored lights](images/stack.png)
+
+| | Normal, corner `(height, width, 0)` | Colored lights, corner `(height, width, 1)` |
+|---|---|---|
+| One light | **1 pixel**: `(row, column, brightness)` | **2 pixels**: `(row, column, 0)`, then its color |
+| Order below the pin | position, position, position ... | position, color, position, color ... |
+| 3 lights | 3 pixels | 6 pixels |
+| Same place twice | the brightness adds up | the colors add up |
+
+In both modes:
+
+- **The list ends** at the first empty pixel where a position should be, at the next
+  output pin, or at the bottom of the image. Everything after a gap is an error,
+  until the next output pin.
+- The order of the lights does not matter, and they can be anywhere on the screen.
+- The same place can be in the lists of several pins.
+- The whole image uses one mode. You cannot mix them.
+
+With colored lights, **every** position needs its own color, even when the color is
+the same as before. A white pixel right below a position is a white light and not
+the end of the list.
+
 ## 7. Something that moves
 
 Time runs in **ticks**, and a signal needs one tick for every NOT gate. Connect a
@@ -286,6 +318,19 @@ copy with every mistake marked.
 
 Send the PNG. The image is the whole program, and others open it with Nandixel.
 Send it as a file, because chats and websites often change the colors of a picture.
+
+## Not supported yet
+
+> [!IMPORTANT]
+> Nandixel 0.3.0 cannot do these things:
+>
+> - **Screens bigger than 254 x 254.** This is the limit for the height and the
+>   width, in both modes.
+> - **Filling a whole area at once.** Every light is listed on its own, there are no
+>   rectangles or lines.
+> - **Changing the input while a program runs.** Type a new one and run it again.
+> - **Drawing in the app.** You need a pixel art editor.
+> - **A ready-made download for macOS and Linux.**
 
 ## Rules worth knowing
 
