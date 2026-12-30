@@ -1,6 +1,5 @@
 ![Nandixel: a programming language drawn as pixel art](images/banner.png)
 
-
 **Nandixel is a programming language without text.** You draw wires, NOT gates and
 pins in any pixel art editor, and Nandixel runs the image. This one counts from
 0 to F, and every part of it is a pixel:
@@ -348,6 +347,24 @@ Send it as a file, because chats and websites often change the colors of a pictu
 - A green **bridge** lets two wires cross without touching.
 - Missing input digits count as 0.
 - When several lights share one pixel, their brightness or their colors add up.
+
+## Uninstall
+
+**You only downloaded `Nandixel.exe`?** Close it and delete the file. That is all.
+
+**You installed it with the PowerShell command?** Close all Nandixel windows, then
+paste this into PowerShell or the command prompt:
+
+```
+nandixel uninstall
+```
+
+It asks twice, answer `y` both times. You can also click **Uninstall...** in the
+app. This removes the program, its examples and the `nandixel` command. Your own
+images stay where they are, and so does an example you have changed.
+
+A `Nandixel.exe` you downloaded separately is not touched, so delete that file
+yourself.
 
 ---
 
