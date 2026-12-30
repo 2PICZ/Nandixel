@@ -1,5 +1,12 @@
 ![Nandixel: a programming language drawn as pixel art](images/banner.png)
 
+<p align="center">
+  <a href="https://github.com/2PICZ/Nandixel/releases/latest/download/Nandixel.exe"><img src="images/download.png" width="460" alt="Download the newest Nandixel for Windows"></a>
+</p>
+<p align="center">
+  <a href="#tutorial"><b>Tutorial</b></a> · <a href="https://github.com/2PICZ/Nandixel/releases/latest">What is new</a>
+</p>
+
 **Nandixel is a programming language without text.** You draw wires, NOT gates and
 pins in any pixel art editor, and Nandixel runs the image. This one counts from
 0 to F, and every part of it is a pixel:
@@ -9,6 +16,8 @@ pins in any pixel art editor, and Nandixel runs the image. This one counts from
 ## Download
 
 ### [Download Nandixel.exe](https://github.com/2PICZ/Nandixel/releases/latest/download/Nandixel.exe)
+
+This is always the newest version.
 
 Or paste this into PowerShell or the command prompt:
 
