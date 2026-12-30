@@ -1,21 +1,21 @@
-PixelBit License
+Nandixel License
 
 Copyright (c) 2026 2PICZ. All rights reserved.
 
-PixelBit is free to use. You may:
+Nandixel is free to use. You may:
 
-- download and run PixelBit, for private and commercial purposes,
+- download and run Nandixel, for private and commercial purposes,
 - use, share and sell the programs and images you make with it,
 - share links to the official download page.
 
 Without written permission from the copyright holder you may not:
 
-- sell PixelBit, or offer it for download somewhere else,
-- change PixelBit, or publish a changed version of it,
-- decompile or reverse engineer PixelBit, except where the law allows it,
-- claim that you made PixelBit.
+- sell Nandixel, or offer it for download somewhere else,
+- change Nandixel, or publish a changed version of it,
+- decompile or reverse engineer Nandixel, except where the law allows it,
+- claim that you made Nandixel.
 
-PixelBit contains open source components. They stay under their own licenses,
+Nandixel contains open source components. They stay under their own licenses,
 which are listed in THIRD-PARTY-LICENSES.txt next to the official download.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

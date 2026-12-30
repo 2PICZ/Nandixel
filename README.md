@@ -1,28 +1,38 @@
-![PixelBit: a programming language drawn as pixel art](images/banner.png)
+![Nandixel: a programming language drawn as pixel art](images/banner.png)
 
-**PixelBit is a programming language without text.** You draw wires, NOT gates and
-pins in any pixel art editor, and PixelBit runs the image. This one counts from
+**Nandixel is a programming language without text.** You draw wires, NOT gates and
+pins in any pixel art editor, and Nandixel runs the image. This one counts from
 0 to F, and every part of it is a pixel:
 
 ![A program that counts, with the wires that are on in orange](images/counter.gif)
 
 ## Download
 
-### [Download PixelBit.exe](https://github.com/2PICZ/PixelBit-app/releases/latest/download/PixelBit.exe)
+### [Download Nandixel.exe](https://github.com/2PICZ/Nandixel/releases/latest/download/Nandixel.exe)
 
 Or paste this into PowerShell or the command prompt:
 
 ```
-curl.exe -L -o PixelBit.exe https://github.com/2PICZ/PixelBit-app/releases/latest/download/PixelBit.exe
+curl.exe -L -o Nandixel.exe https://github.com/2PICZ/Nandixel/releases/latest/download/Nandixel.exe
 ```
 
-Then start it with `.\PixelBit.exe` or a double click. It is one file for 64-bit
+Then start it with `.\Nandixel.exe` or a double click. It is one file for 64-bit
 Windows 10 and 11, with nothing to install.
+
+Do you like the terminal? This installs the `nandixel` command too, and removes an
+installed PixelBit but keeps your own files. Paste it into PowerShell:
+
+```
+irm https://raw.githubusercontent.com/2PICZ/Nandixel/main/install.ps1 | iex
+```
 
 > Windows may warn you about an unknown publisher, because the program is not
 > signed. Click **More info** and then **Run anyway**.
 
-![The start screen of PixelBit](images/app-home.png)
+![The start screen of Nandixel](images/app-home.png)
+
+> Nandixel was called **PixelBit** before version 0.3.0. Your images work without a
+> change. `.pib` files are gone: images run directly, so open the original PNG.
 
 New here? Click one of the **Examples** and press **Run**. Then come back and draw
 your own.
@@ -31,7 +41,7 @@ your own.
 
 # Tutorial
 
-You need PixelBit and a pixel art editor that saves PNG, for example
+You need Nandixel and a pixel art editor that saves PNG, for example
 [Piskel](https://www.piskelapp.com), [LibreSprite](https://libresprite.github.io),
 Aseprite or GIMP. Draw with a hard 1-pixel pencil and without smoothing, because
 the colors have to match exactly.
@@ -39,7 +49,7 @@ the colors have to match exactly.
 Every finished program is in the [tutorial](tutorial) folder, so you can always
 compare.
 
-**[Start a program](#start-a-program) · [The colors](#the-colors) · [Your own colors](#reskin-it-with-your-own-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Blinking](#5-something-that-moves) · [Mistakes](#when-something-is-wrong)**
+**[Start a program](#start-a-program) · [The colors](#the-colors) · [Your own colors](#reskin-it-with-your-own-colors) · [1. A light](#1-a-switch-and-a-light) · [2. NOT](#2-a-not-gate) · [3. NAND](#3-two-inputs) · [4. A smiley](#4-a-face-that-changes-its-mood) · [5. Colors](#5-a-face-in-color) · [6. Mixing](#6-mixing-colors) · [7. Blinking](#7-something-that-moves) · [Mistakes](#when-something-is-wrong)**
 
 ## Start a program
 
@@ -47,7 +57,7 @@ A program is just a PNG. There are two ways to start one:
 
 | | |
 |---|---|
-| **The easy way: New in the app** | PixelBit creates the image with the whole first column filled in. You can draw right away |
+| **The easy way: New in the app** | Nandixel creates the image with the whole first column filled in. You can draw right away |
 | **By hand: any blank PNG** | Start with an empty white image in your editor and draw the first column yourself |
 
 Both give exactly the same program. What matters is the **first column on the left**:
@@ -60,7 +70,8 @@ Both give exactly the same program. What matters is the **first column on the le
   [reskin the whole program](#reskin-it-with-your-own-colors).
 - **The pixel in the bottom left corner is the size of the output screen.** Its red
   is the **height**, its green is the **width** and its blue is 0. So `(16, 32, 0)`
-  is a screen 16 high and 32 wide. Each can be from 1 to 254.
+  is a screen 16 high and 32 wide. Each can be from 1 to 254. With a blue of 1,
+  lights have [their own colors](#5-a-face-in-color).
 
 If the image is higher than 8 pixels, leave the rest of the first column empty.
 
@@ -93,7 +104,7 @@ The night version is in the [tutorial](tutorial) folder, open it and try.
 ## 1. A switch and a light
 
 Click **New**, set the image to **8 x 6** and the screen to **3 x 3**, and save it.
-(Or draw the first column into a blank PNG yourself.) PixelBit always writes height
+(Or draw the first column into a blank PNG yourself.) Nandixel always writes height
 x width, and counts rows and columns from 1.
 
 ![The window for a new program](images/app-new.png)
@@ -112,8 +123,8 @@ but three numbers:
 
 So `(2, 2, 255)` is the middle of a 3 x 3 screen, as bright as it gets.
 
-Save the image, go back to PixelBit, type `1` into **Input** and press **Run**.
-There is no need to open the file again, PixelBit always reads the latest version.
+Save the image, go back to Nandixel, type `1` into **Input** and press **Run**.
+There is no need to open the file again, Nandixel always reads the latest version.
 
 ![With input 0 the screen stays dark, with input 1 the light is on](images/step1-run.png)
 
@@ -166,11 +177,65 @@ One output pin can light up many pixels. List them below it, one per pixel:
 
 ![Input 0 shows a sad face, input 1 a happy one](images/step4-run.png)
 
-In PixelBit it looks like this:
+In Nandixel it looks like this:
 
-![The smiley open in PixelBit](images/app-open.png)
+![The smiley open in Nandixel](images/app-open.png)
 
-## 5. Something that moves
+## 5. A face in color
+
+Lights do not have to be white. Two things change:
+
+1. The bottom left pixel gets a blue of **1**: `(5, 5, 1)` is a 5 x 5 screen with
+   **colored lights**.
+2. Every light now takes **two pixels**: first its position `(row, column, 0)`, and
+   right below it **its color**.
+
+In the app, tick **Colored lights** in the window of **New**. This image is
+**30 x 9**, and the circuit is the same as before:
+
+![The smiley with a color below every position](images/step5-draw.png)
+
+| Output pin | Pixels below it, from top to bottom |
+|---|---|
+| Eyes, row 1 | `(2,2,0)` white `(2,4,0)` white |
+| Happy mouth, row 7 | `(4,1,0)` green `(5,2,0)` green `(5,3,0)` green `(5,4,0)` green `(4,5,0)` green |
+| Sad mouth, row 19 | `(5,1,0)` red `(4,2,0)` red `(4,3,0)` red `(4,4,0)` red `(5,5,0)` red |
+
+The green is `(60, 220, 90)` and the red is `(255, 70, 60)`, but take any you like:
+
+![Input 0 shows a sad red face, input 1 a happy green one](images/step5-run.png)
+
+- **Any color works**, also the ones that mean a wire or a pin elsewhere. The order
+  decides: the pixel below a position is always a color.
+- For a weaker light, use a darker color. There is no brightness any more.
+- Do not forget a color, or the next position is taken for it. **Check** finds most
+  of these mistakes.
+
+You find it in the app under **Examples** as **smiley**:
+
+![The colored smiley in dev mode](images/app-color.png)
+
+## 6. Mixing colors
+
+The screen is a black canvas, and light **adds up**. When two lights shine on the
+same place, you see the sum of their colors. This image is **30 x 6**, and the
+screen is **3 x 3**. Each input turns on four lights of one color:
+
+![Three input pins with red, green and blue lights](images/step6-draw.png)
+
+| Output pin | Positions, each with its color below |
+|---|---|
+| Red, row 1 | `(1,1,0)` `(1,2,0)` `(2,1,0)` `(2,2,0)` |
+| Green, row 11 | `(1,2,0)` `(1,3,0)` `(2,2,0)` `(2,3,0)` |
+| Blue, row 21 | `(2,1,0)` `(2,2,0)` `(2,3,0)` `(3,2,0)` |
+
+![Red and green make yellow, and all three make white](images/step6-run.png)
+
+Red and green make **yellow**, red and blue **magenta**, green and blue **cyan**,
+and all three together **white**. Red, green and blue are added separately, and
+each stops at 255. A black light adds nothing.
+
+## 7. Something that moves
 
 Time runs in **ticks**, and a signal needs one tick for every NOT gate. Connect a
 gate to itself and it can never decide, so it blinks. Three gates in a loop are on
@@ -192,7 +257,6 @@ make it faster or slower. The example **wave** is made of the same parts:
 | **Run** | Runs the program with your input and speed |
 | **Run in dev mode** | Starts paused and shows which wires are on |
 | **Check** | Lists all errors and warnings |
-| **Build .pib** | Makes a small compiled program |
 | **Info** | Shows the size, pins, wires and NOT gates |
 | **Save a copy** | Saves an example or your image under a new name |
 
@@ -205,7 +269,7 @@ restarts. Scroll in the image to zoom, drag to move.
 
 ## When something is wrong
 
-Click an error and PixelBit shows you the pixel. **Save marked image** saves a
+Click an error and Nandixel shows you the pixel. **Save marked image** saves a
 copy with every mistake marked.
 
 ![An error in the list and its place in the image](images/app-error.png)
@@ -215,29 +279,28 @@ copy with every mistake marked.
 | `ColorError` | A color is slightly off. Pick it from column 1, and turn smoothing off |
 | `PinError` | Input pins belong in column 2, output pins in the last column |
 | `PairError` | Every red pixel needs exactly one blue pixel beside it |
-| `ScreenError` | A light is outside the screen. Check its row and column |
+| `ScreenError` | A light is outside the screen. Check its row and column. With colored lights, a color may be missing |
 | `PaletteError` | Column 1 is incomplete, or two of its colors are the same. See [Start a program](#start-a-program) |
 
 ## Share a program
 
-**Build .pib** turns your image into a tiny file, 52 bytes for the smiley. Others
-open it with PixelBit.
-
-![The smiley was built](images/app-build.png)
+Send the PNG. The image is the whole program, and others open it with Nandixel.
+Send it as a file, because chats and websites often change the colors of a picture.
 
 ## Rules worth knowing
 
 - An image has at least 8 x 4 and at most 4096 x 4096 pixels.
-- The bottom left pixel is the size of the screen: `(height, width, 0)`.
+- The bottom left pixel is the size of the screen: `(height, width, 0)`, or
+  `(height, width, 1)` for colored lights.
 - Wires connect by their edges. Diagonals do nothing.
 - A green **bridge** lets two wires cross without touching.
 - Missing input digits count as 0.
-- When several lights share one pixel, their brightness adds up.
+- When several lights share one pixel, their brightness or their colors add up.
 
 ---
 
 ## License
 
-PixelBit is free to use, and what you make with it is yours. All rights to the
+Nandixel is free to use, and what you make with it is yours. All rights to the
 program itself are reserved, see [LICENSE.txt](LICENSE.txt). It contains open
 source components with [their own licenses](THIRD-PARTY-LICENSES.txt).
